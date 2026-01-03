@@ -1,0 +1,11 @@
+{
+    "display_name": "Valdris Quest Journal",
+    "loading_order": 18,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "Lite",
+    "version": "1.0.0",
+    "homePage": "https://github.com/oshri206/valdris-quest-journal"
+}

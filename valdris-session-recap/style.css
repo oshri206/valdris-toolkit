@@ -1,0 +1,309 @@
+/* VALDRIS SESSION RECAP STYLES */
+
+#valdris-recap-toggle {
+    position: fixed;
+    top: calc(50% + 200px);
+    left: 0;
+    transform: translateY(-50%);
+    z-index: 9993;
+    background: linear-gradient(135deg, #1a1a0a 0%, #3a3a1a 100%);
+    border: 2px solid #c9b037;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 10px;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 2px 0 10px rgba(201, 176, 55, 0.3);
+}
+
+#valdris-recap-toggle:hover {
+    padding-left: 15px;
+    background: linear-gradient(135deg, #3a3a1a 0%, #5a5a2a 100%);
+}
+
+.recap-panel {
+    position: fixed;
+    top: 50%;
+    left: -450px;
+    transform: translateY(-50%);
+    width: 430px;
+    max-height: 85vh;
+    background: linear-gradient(180deg, #0f0f08 0%, #1a1a0a 50%, #0f0f08 100%);
+    border: 2px solid #c9b037;
+    border-radius: 12px;
+    z-index: 9994;
+    transition: left 0.3s ease;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #e8e0c8;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 30px rgba(201, 176, 55, 0.2);
+}
+
+.recap-panel.visible {
+    left: 60px;
+}
+
+.recap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: linear-gradient(90deg, #6b5a1e 0%, #c9b037 50%, #6b5a1e 100%);
+    color: #0f0f08;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.recap-close-btn {
+    background: none;
+    border: none;
+    color: #0f0f08;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 5px;
+}
+
+.recap-content {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+/* Sections */
+.recap-section {
+    background: rgba(20, 20, 10, 0.6);
+    border: 1px solid #4a4420;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.recap-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: linear-gradient(90deg, rgba(201, 176, 55, 0.2) 0%, transparent 100%);
+    font-weight: bold;
+    font-size: 12px;
+    color: #c9b037;
+    border-bottom: 1px solid #4a4420;
+}
+
+.session-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.recap-btn {
+    padding: 4px 10px;
+    background: rgba(201, 176, 55, 0.2);
+    border: 1px solid #c9b037;
+    border-radius: 4px;
+    color: #c9b037;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.recap-btn:hover {
+    background: rgba(201, 176, 55, 0.4);
+}
+
+.recap-btn.primary {
+    background: linear-gradient(135deg, #6b5a1e, #c9b037);
+    color: #0f0f08;
+    font-weight: bold;
+}
+
+.recap-btn.small {
+    padding: 2px 8px;
+    font-size: 9px;
+}
+
+.session-count {
+    font-size: 10px;
+    color: #888;
+    font-weight: normal;
+}
+
+/* Current Session */
+.current-session-info {
+    padding: 12px;
+}
+
+.no-session {
+    color: #666;
+    font-style: italic;
+    text-align: center;
+    padding: 15px;
+}
+
+.current-session {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.session-stat {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 10px;
+    border-radius: 4px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 9px;
+    color: #888;
+    margin-bottom: 2px;
+}
+
+.stat-value {
+    font-size: 12px;
+    color: #c9b037;
+    font-weight: bold;
+}
+
+/* Recap Output */
+.recap-output {
+    padding: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.recap-placeholder {
+    color: #666;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+}
+
+.recap-text {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    color: #d0d0b0;
+    margin: 0;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 6px;
+}
+
+/* Session History */
+.session-history {
+    padding: 10px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.no-history {
+    color: #666;
+    font-style: italic;
+    text-align: center;
+    padding: 15px;
+}
+
+.history-entry {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #3a3420;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+}
+
+.history-entry:hover {
+    border-color: #c9b037;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.history-date {
+    font-size: 11px;
+    color: #c9b037;
+    font-weight: bold;
+}
+
+.history-duration {
+    font-size: 10px;
+    color: #888;
+}
+
+.history-summary {
+    font-size: 11px;
+    color: #a0a080;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-view-btn {
+    padding: 4px 10px;
+    background: rgba(201, 176, 55, 0.2);
+    border: 1px solid #6b5a1e;
+    border-radius: 4px;
+    color: #c9b037;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+.history-view-btn:hover {
+    background: rgba(201, 176, 55, 0.4);
+}
+
+/* Quick Notes */
+.quick-notes {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #4a4420;
+    border-radius: 6px;
+    color: #e8e0c8;
+    font-size: 12px;
+    resize: vertical;
+    margin: 10px;
+    margin-top: 0;
+    box-sizing: border-box;
+    width: calc(100% - 20px);
+}
+
+.quick-notes:focus {
+    outline: none;
+    border-color: #c9b037;
+}
+
+.quick-notes::placeholder {
+    color: #666;
+}
+
+/* Scrollbar */
+.recap-content::-webkit-scrollbar,
+.recap-output::-webkit-scrollbar,
+.session-history::-webkit-scrollbar {
+    width: 6px;
+}
+
+.recap-content::-webkit-scrollbar-track,
+.recap-output::-webkit-scrollbar-track,
+.session-history::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+}
+
+.recap-content::-webkit-scrollbar-thumb,
+.recap-output::-webkit-scrollbar-thumb,
+.session-history::-webkit-scrollbar-thumb {
+    background: #4a4420;
+    border-radius: 3px;
+}

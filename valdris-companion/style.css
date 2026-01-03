@@ -1,0 +1,1191 @@
+/* ═══════════════════════════════════════════════════════════════
+   VALDRIS COMPANION - MAIN STYLES
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Toggle Button */
+#valdris-toggle-btn {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 9998;
+    background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 100%);
+    border: 2px solid #6b3fa0;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    padding: 10px 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: -2px 0 10px rgba(107, 63, 160, 0.3);
+}
+
+#valdris-toggle-btn:hover {
+    padding-right: 15px;
+    background: linear-gradient(135deg, #2d1b4e 0%, #4a2c7a 100%);
+}
+
+.valdris-toggle-icon {
+    font-size: 20px;
+}
+
+/* Main Panel */
+#valdris-companion-panel {
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    width: 380px;
+    background: linear-gradient(180deg, #0d0d1a 0%, #1a0a2e 50%, #0d0d1a 100%);
+    border-left: 2px solid #6b3fa0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, right 0.3s ease, left 0.3s ease;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #e0d0f0;
+}
+
+#valdris-companion-panel.right {
+    right: 0;
+    border-left: 2px solid #6b3fa0;
+    border-right: none;
+}
+
+#valdris-companion-panel.left {
+    left: 0;
+    right: auto;
+    border-right: 2px solid #6b3fa0;
+    border-left: none;
+}
+
+#valdris-companion-panel.hidden {
+    transform: translateX(100%);
+}
+
+#valdris-companion-panel.left.hidden {
+    transform: translateX(-100%);
+}
+
+#valdris-companion-panel.minimized .valdris-panel-content {
+    display: none;
+}
+
+#valdris-companion-panel.minimized {
+    height: auto;
+}
+
+/* Panel Header */
+.valdris-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: linear-gradient(90deg, #2d1b4e 0%, #4a2c7a 50%, #2d1b4e 100%);
+    border-bottom: 2px solid #6b3fa0;
+}
+
+.valdris-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.valdris-logo {
+    font-size: 18px;
+}
+
+.valdris-panel-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.valdris-btn-icon {
+    background: transparent;
+    border: 1px solid #6b3fa0;
+    color: #c0a0e0;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.valdris-btn-icon:hover {
+    background: #6b3fa0;
+    color: #fff;
+}
+
+.valdris-btn-sync {
+    background: linear-gradient(135deg, #228b22 0%, #44ff44 100%);
+    border: none;
+    color: #000;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+    transition: all 0.2s;
+    text-shadow: 0 0 2px rgba(255,255,255,0.5);
+}
+
+.valdris-btn-sync:hover {
+    background: linear-gradient(135deg, #44ff44 0%, #88ff88 100%);
+    box-shadow: 0 0 10px rgba(68, 255, 68, 0.5);
+}
+
+/* Tabs */
+.valdris-panel-tabs {
+    display: flex;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid #6b3fa0;
+}
+
+.valdris-panel-tabs .valdris-tab {
+    flex: 1;
+    padding: 10px 5px;
+    background: transparent;
+    border: none;
+    color: #8060a0;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+}
+
+.valdris-panel-tabs .valdris-tab:hover {
+    background: rgba(107, 63, 160, 0.2);
+    color: #c0a0e0;
+}
+
+.valdris-panel-tabs .valdris-tab.active {
+    color: #ffd700;
+    border-bottom-color: #ffd700;
+    background: rgba(107, 63, 160, 0.3);
+}
+
+/* Panel Content */
+.valdris-panel-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.valdris-tab-content {
+    display: none;
+}
+
+.valdris-tab-content.active {
+    display: block;
+}
+
+/* Sections */
+.valdris-section {
+    background: rgba(20, 10, 40, 0.6);
+    border: 1px solid #4a2c7a;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.valdris-section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: linear-gradient(90deg, rgba(107, 63, 160, 0.3) 0%, transparent 100%);
+    cursor: pointer;
+    user-select: none;
+}
+
+.valdris-section-header:hover {
+    background: linear-gradient(90deg, rgba(107, 63, 160, 0.5) 0%, transparent 100%);
+}
+
+.valdris-section-icon {
+    font-size: 14px;
+}
+
+.valdris-section-title {
+    flex: 1;
+    font-weight: bold;
+    font-size: 12px;
+    color: #c0a0e0;
+}
+
+.valdris-collapse-icon {
+    color: #6b3fa0;
+    font-size: 10px;
+    transition: transform 0.2s;
+}
+
+.valdris-section.collapsed .valdris-collapse-icon {
+    transform: rotate(-90deg);
+}
+
+.valdris-section.collapsed .valdris-section-content {
+    display: none;
+}
+
+.valdris-section-content {
+    padding: 10px 12px;
+}
+
+/* Inputs */
+.valdris-input, .valdris-select, .valdris-textarea {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #4a2c7a;
+    border-radius: 4px;
+    color: #e0d0f0;
+    padding: 6px 10px;
+    font-size: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.valdris-input:focus, .valdris-select:focus, .valdris-textarea:focus {
+    outline: none;
+    border-color: #6b3fa0;
+    box-shadow: 0 0 5px rgba(107, 63, 160, 0.5);
+}
+
+.valdris-input.small { width: 70px; }
+.valdris-input.tiny { width: 50px; }
+
+.valdris-info-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.valdris-info-row label {
+    min-width: 50px;
+    font-size: 11px;
+    color: #a080c0;
+}
+
+.valdris-info-row.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.valdris-info-row.split > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Resources */
+.valdris-resources {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.valdris-resource {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.valdris-resource-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.valdris-resource-icon { font-size: 14px; }
+.valdris-resource-label { font-weight: bold; font-size: 11px; flex: 1; }
+.valdris-resource-value { font-size: 12px; color: #ffd700; }
+
+.valdris-resource-bar {
+    height: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.valdris-resource-fill {
+    height: 100%;
+    transition: width 0.3s;
+    border-radius: 4px;
+}
+
+.valdris-resource-fill.hp { background: linear-gradient(90deg, #8b0000, #ff4444); }
+.valdris-resource-fill.mp { background: linear-gradient(90deg, #00008b, #4488ff); }
+.valdris-resource-fill.sp { background: linear-gradient(90deg, #006400, #44ff44); }
+
+.valdris-resource-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+}
+
+.valdris-regen {
+    font-size: 10px;
+    color: #80c080;
+    margin-left: auto;
+}
+
+/* XP Bar */
+.valdris-xp-bar {
+    height: 16px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.valdris-xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8b6914, #ffd700);
+    transition: width 0.3s;
+}
+
+.valdris-xp-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 3px #000;
+}
+
+/* Stats Grid */
+.valdris-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+    gap: 8px;
+}
+
+.valdris-stat {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #4a2c7a;
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+}
+
+.valdris-stat-name {
+    display: block;
+    font-size: 10px;
+    color: #6b3fa0;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.valdris-stat-value {
+    width: 40px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    background: transparent;
+    border: none;
+    color: #ffd700;
+}
+
+.valdris-stat-mod {
+    font-size: 10px;
+    margin-left: 2px;
+}
+.valdris-stat-mod.positive { color: #44ff44; }
+.valdris-stat-mod.negative { color: #ff4444; }
+
+.valdris-stat-total {
+    display: block;
+    font-size: 11px;
+    color: #c0a0e0;
+    margin-top: 2px;
+}
+
+/* Derived Stats */
+.valdris-derived-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.valdris-derived-stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.valdris-derived-stat span:last-child {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+/* Classes */
+.valdris-class-item {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 6px;
+}
+
+.valdris-class-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.valdris-class-type {
+    font-size: 8px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+.valdris-class-type.type-common { background: #444; }
+.valdris-class-type.type-uncommon { background: #228b22; }
+.valdris-class-type.type-rare { background: #4169e1; }
+.valdris-class-type.type-legendary { background: linear-gradient(45deg, #ffd700, #ff8c00); color: #000; }
+.valdris-class-type.type-systemimposed { background: #8b0000; }
+.valdris-class-type.type-unique { background: linear-gradient(45deg, #ff00ff, #00ffff); color: #000; }
+
+.valdris-class-name { flex: 1; font-weight: bold; font-size: 12px; }
+.valdris-class-level { font-size: 11px; color: #ffd700; }
+
+.valdris-class-perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.valdris-perk {
+    font-size: 9px;
+    padding: 2px 6px;
+    background: rgba(107, 63, 160, 0.3);
+    border-radius: 3px;
+    color: #c0a0e0;
+}
+
+/* Skills */
+.valdris-skill-filters, .valdris-spell-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 10px;
+}
+
+.valdris-filter {
+    padding: 4px 8px;
+    font-size: 9px;
+    border: 1px solid #4a2c7a;
+    background: transparent;
+    color: #8060a0;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.valdris-filter:hover { background: rgba(107, 63, 160, 0.3); }
+.valdris-filter.active { background: #6b3fa0; color: #fff; }
+
+.valdris-skill-item, .valdris-spell-item {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 6px;
+}
+
+.valdris-skill-header, .valdris-spell-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.valdris-skill-category {
+    font-size: 8px;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+.cat-combat { background: #8b0000; }
+.cat-magic { background: #4a0080; }
+.cat-social { background: #006464; }
+.cat-crafting { background: #8b6914; }
+.cat-survival { background: #228b22; }
+.cat-knowledge { background: #4169e1; }
+.cat-other { background: #444; }
+
+.valdris-skill-name, .valdris-spell-name { flex: 1; font-size: 11px; font-weight: bold; }
+
+.valdris-skill-tier {
+    font-size: 8px;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+.tier-untrained { background: #333; }
+.tier-novice { background: #444; }
+.tier-apprentice { background: #2d5016; }
+.tier-skilled { background: #228b22; }
+.tier-adept { background: #4169e1; }
+.tier-expert { background: #6b3fa0; }
+.tier-master { background: #8b008b; }
+.tier-grandmaster { background: #8b0000; }
+.tier-legendary { background: linear-gradient(45deg, #ffd700, #ff8c00); color: #000; }
+
+.valdris-skill-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.valdris-skill-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.valdris-skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4a0080, #aa44ff);
+    transition: width 0.3s;
+}
+
+.valdris-skill-level { font-size: 10px; color: #c0a0e0; min-width: 40px; }
+.valdris-skill-input { width: 40px; font-size: 10px; text-align: center; }
+
+/* Spells */
+.valdris-spell-school {
+    font-size: 8px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: #4a0080;
+}
+.school-fire { background: #8b0000; }
+.school-ice { background: #4682b4; }
+.school-lightning { background: #ffd700; color: #000; }
+.school-earth { background: #8b4513; }
+.school-water { background: #1e90ff; }
+.school-wind { background: #90ee90; color: #000; }
+.school-healing { background: #228b22; }
+.school-necromancy { background: #2f4f4f; }
+.school-illusion { background: #9370db; }
+.school-light { background: #ffd700; color: #000; }
+.school-dark { background: #1a1a2e; }
+
+.valdris-spell-level { font-size: 9px; color: #ffd700; }
+
+.valdris-spell-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 10px;
+    margin-bottom: 4px;
+}
+
+.valdris-spell-cost { color: #4488ff; }
+.valdris-spell-cost.modified { color: #44ff44; }
+.valdris-original-cost { color: #666; font-size: 9px; }
+.valdris-spell-damage { color: #ff6666; }
+.valdris-spell-cooldown { color: #a0a0a0; }
+
+.valdris-spell-desc {
+    font-size: 10px;
+    color: #a080c0;
+    font-style: italic;
+    margin-bottom: 6px;
+}
+
+.valdris-spell-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.valdris-btn-cast {
+    padding: 4px 10px;
+    font-size: 10px;
+    background: linear-gradient(135deg, #4a0080, #6b3fa0);
+    border: none;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.valdris-btn-cast:hover { background: linear-gradient(135deg, #6b3fa0, #8b008b); }
+.valdris-btn-cast:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Traits & Titles */
+.valdris-trait-item, .valdris-title-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-size: 11px;
+}
+
+.valdris-trait-source {
+    font-size: 8px;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+.source-racial { background: #4a0080; }
+.source-class { background: #006400; }
+.source-title { background: #8b6914; }
+.source-blessing { background: #4169e1; }
+.source-curse { background: #8b0000; }
+.source-equipment { background: #666; }
+.source-skill { background: #228b22; }
+.source-other { background: #333; }
+
+.valdris-trait-name, .valdris-title-name { flex: 1; }
+.valdris-trait-desc { color: #a080c0; cursor: help; }
+
+.valdris-title-item.active { border-left: 3px solid #ffd700; }
+
+.valdris-title-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.valdris-title-bonus {
+    font-size: 9px;
+    color: #44ff44;
+}
+
+/* Bonds */
+.valdris-bond-item {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 6px;
+}
+
+.valdris-bond-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.valdris-bond-name { flex: 1; font-weight: bold; font-size: 11px; }
+
+.valdris-bond-level-select {
+    font-size: 10px;
+    padding: 2px 6px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #4a2c7a;
+    border-radius: 3px;
+    color: #e0d0f0;
+}
+
+.valdris-bond-affection {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.valdris-affection-label { font-size: 10px; color: #a080c0; }
+
+.valdris-affection-bar {
+    flex: 1;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.valdris-affection-center {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #666;
+}
+
+.valdris-affection-fill {
+    height: 100%;
+    transition: width 0.3s;
+}
+.valdris-affection-fill.positive { background: linear-gradient(90deg, #006400, #44ff44); }
+.valdris-affection-fill.negative { background: linear-gradient(90deg, #ff4444, #8b0000); }
+
+.valdris-bond-attraction {
+    font-size: 10px;
+    color: #ff69b4;
+    margin-top: 4px;
+}
+
+/* Equipment */
+.valdris-equipment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.valdris-equip-slot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #4a2c7a;
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+.valdris-equip-slot.equipped { border-color: #6b3fa0; }
+
+.valdris-slot-label { color: #a080c0; min-width: 65px; }
+.valdris-slot-item { flex: 1; color: #ffd700; font-weight: bold; }
+.valdris-slot-empty { flex: 1; color: #666; font-style: italic; }
+
+/* Inventory */
+.valdris-gold-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+}
+
+.valdris-gold-icon { font-size: 16px; }
+#valdris-gold { width: 100px; text-align: center; font-size: 14px; font-weight: bold; color: #ffd700; }
+
+.valdris-inventory-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-size: 11px;
+}
+
+.valdris-item-type {
+    font-size: 8px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: #444;
+}
+.type-weapon { background: #8b0000; }
+.type-armor { background: #4169e1; }
+.type-accessory { background: #8b008b; }
+.type-consumable { background: #228b22; }
+.type-material { background: #8b6914; }
+.type-quest { background: #ffd700; color: #000; }
+
+.valdris-item-name { flex: 1; }
+.valdris-item-qty { color: #ffd700; font-weight: bold; }
+
+.valdris-item-actions {
+    display: flex;
+    gap: 4px;
+}
+
+/* Modifiers & Buffs */
+.valdris-modifier-item, .valdris-status-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-size: 10px;
+}
+
+.valdris-modifier-item.buff, .valdris-status-item.buff { border-left: 3px solid #44ff44; }
+.valdris-modifier-item.debuff, .valdris-status-item.debuff { border-left: 3px solid #ff4444; }
+
+.valdris-mod-name, .valdris-status-name { flex: 1; }
+.valdris-mod-value { font-weight: bold; }
+.valdris-status-icon { font-size: 12px; }
+.valdris-status-duration { color: #a080c0; }
+
+/* NPCs */
+.valdris-npc-present, .valdris-npc-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-size: 11px;
+}
+
+.valdris-npc-name { flex: 1; font-weight: bold; }
+.valdris-npc-race { font-size: 9px; color: #a080c0; }
+.valdris-npc-occupation { font-size: 10px; color: #8060a0; padding-left: 8px; }
+.valdris-npc-notes { font-size: 9px; color: #666; font-style: italic; padding-left: 8px; }
+
+.valdris-npc-disp {
+    font-size: 8px;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+.disp-friendly { background: #228b22; }
+.disp-neutral { background: #666; }
+.disp-unfriendly { background: #8b4500; }
+.disp-hostile { background: #8b0000; }
+.disp-fearful { background: #4a4a00; }
+.disp-awe { background: #4169e1; }
+.disp-romantic { background: #ff69b4; }
+.disp-lustful { background: #8b008b; }
+
+/* Quests */
+.valdris-quest-item {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 6px;
+    border-left: 3px solid #666;
+}
+
+.valdris-quest-item.status-active { border-left-color: #4169e1; }
+.valdris-quest-item.status-complete { border-left-color: #228b22; }
+.valdris-quest-item.status-failed { border-left-color: #8b0000; }
+
+.valdris-quest-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.valdris-quest-status {
+    font-size: 8px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-transform: capitalize;
+}
+.status-active { background: #4169e1; }
+.status-complete { background: #228b22; }
+.status-failed { background: #8b0000; }
+.status-abandoned { background: #666; }
+
+.valdris-quest-name { flex: 1; font-weight: bold; font-size: 11px; }
+
+.valdris-quest-desc {
+    font-size: 10px;
+    color: #a080c0;
+    margin-bottom: 6px;
+}
+
+.valdris-quest-objectives {
+    margin-bottom: 6px;
+}
+
+.valdris-objective {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    padding: 2px 0;
+}
+
+.valdris-objective.complete { color: #666; text-decoration: line-through; }
+
+.valdris-quest-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.valdris-quest-status-btn {
+    padding: 2px 8px;
+    font-size: 9px;
+    border: 1px solid #4a2c7a;
+    background: transparent;
+    color: #a080c0;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.valdris-quest-status-btn:hover { background: rgba(107, 63, 160, 0.3); }
+
+/* Timeline */
+.valdris-timeline-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    margin-bottom: 6px;
+    border-left: 3px solid #666;
+    position: relative;
+}
+
+.valdris-timeline-item.importance-minor { border-left-color: #666; }
+.valdris-timeline-item.importance-normal { border-left-color: #4169e1; }
+.valdris-timeline-item.importance-major { border-left-color: #ffd700; }
+
+.valdris-event-date {
+    font-size: 9px;
+    color: #8060a0;
+}
+
+.valdris-event-text {
+    font-size: 11px;
+}
+
+/* Location & Time Display */
+.valdris-date-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.valdris-btn {
+    padding: 8px 16px;
+    font-size: 11px;
+    background: linear-gradient(135deg, #4a2c7a 0%, #6b3fa0 100%);
+    border: 1px solid #6b3fa0;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.valdris-btn:hover {
+    background: linear-gradient(135deg, #6b3fa0 0%, #8b008b 100%);
+}
+
+.valdris-btn.secondary {
+    background: transparent;
+    color: #a080c0;
+}
+
+.valdris-btn.danger {
+    background: linear-gradient(135deg, #8b0000 0%, #ff4444 100%);
+    border-color: #ff4444;
+}
+
+.valdris-btn-add {
+    padding: 2px 8px;
+    font-size: 12px;
+    background: #228b22;
+    border: none;
+    color: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.valdris-btn-remove {
+    padding: 2px 6px;
+    font-size: 10px;
+    background: rgba(139, 0, 0, 0.5);
+    border: none;
+    color: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.valdris-btn-remove:hover { opacity: 1; background: #8b0000; }
+
+.valdris-btn-use, .valdris-btn-equip, .valdris-btn-unequip {
+    padding: 2px 6px;
+    font-size: 9px;
+    border: 1px solid #4a2c7a;
+    background: transparent;
+    color: #a080c0;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.valdris-btn-use:hover, .valdris-btn-equip:hover { background: rgba(107, 63, 160, 0.3); }
+
+.valdris-data-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Empty State */
+.valdris-empty {
+    text-align: center;
+    padding: 15px;
+    color: #666;
+    font-style: italic;
+    font-size: 11px;
+}
+
+/* Lists */
+.valdris-classes-list, .valdris-skills-list, .valdris-spells-list,
+.valdris-traits-list, .valdris-titles-list, .valdris-bonds-list,
+.valdris-inventory-list, .valdris-modifiers-list, .valdris-buffs-list,
+.valdris-npcs-list, .valdris-quests-list, .valdris-timeline-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* Scrollbar */
+.valdris-panel-content::-webkit-scrollbar,
+.valdris-classes-list::-webkit-scrollbar,
+.valdris-skills-list::-webkit-scrollbar,
+.valdris-spells-list::-webkit-scrollbar,
+.valdris-traits-list::-webkit-scrollbar,
+.valdris-titles-list::-webkit-scrollbar,
+.valdris-bonds-list::-webkit-scrollbar,
+.valdris-inventory-list::-webkit-scrollbar,
+.valdris-modifiers-list::-webkit-scrollbar,
+.valdris-buffs-list::-webkit-scrollbar,
+.valdris-npcs-list::-webkit-scrollbar,
+.valdris-quests-list::-webkit-scrollbar,
+.valdris-timeline-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.valdris-panel-content::-webkit-scrollbar-track,
+.valdris-classes-list::-webkit-scrollbar-track,
+.valdris-skills-list::-webkit-scrollbar-track,
+.valdris-spells-list::-webkit-scrollbar-track,
+.valdris-traits-list::-webkit-scrollbar-track,
+.valdris-titles-list::-webkit-scrollbar-track,
+.valdris-bonds-list::-webkit-scrollbar-track,
+.valdris-inventory-list::-webkit-scrollbar-track,
+.valdris-modifiers-list::-webkit-scrollbar-track,
+.valdris-buffs-list::-webkit-scrollbar-track,
+.valdris-npcs-list::-webkit-scrollbar-track,
+.valdris-quests-list::-webkit-scrollbar-track,
+.valdris-timeline-list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+}
+
+.valdris-panel-content::-webkit-scrollbar-thumb,
+.valdris-classes-list::-webkit-scrollbar-thumb,
+.valdris-skills-list::-webkit-scrollbar-thumb,
+.valdris-spells-list::-webkit-scrollbar-thumb,
+.valdris-traits-list::-webkit-scrollbar-thumb,
+.valdris-titles-list::-webkit-scrollbar-thumb,
+.valdris-bonds-list::-webkit-scrollbar-thumb,
+.valdris-inventory-list::-webkit-scrollbar-thumb,
+.valdris-modifiers-list::-webkit-scrollbar-thumb,
+.valdris-buffs-list::-webkit-scrollbar-thumb,
+.valdris-npcs-list::-webkit-scrollbar-thumb,
+.valdris-quests-list::-webkit-scrollbar-thumb,
+.valdris-timeline-list::-webkit-scrollbar-thumb {
+    background: #6b3fa0;
+    border-radius: 3px;
+}
+
+/* Modal */
+.valdris-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001;
+}
+
+.valdris-modal-content {
+    background: linear-gradient(180deg, #1a0a2e 0%, #0d0d1a 100%);
+    border: 2px solid #6b3fa0;
+    border-radius: 8px;
+    min-width: 300px;
+    max-width: 400px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.valdris-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: linear-gradient(90deg, #2d1b4e 0%, #4a2c7a 100%);
+    border-bottom: 1px solid #6b3fa0;
+}
+
+.valdris-modal-header h3 {
+    margin: 0;
+    font-size: 14px;
+    color: #ffd700;
+}
+
+.valdris-modal-close {
+    background: none;
+    border: none;
+    color: #a080c0;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.valdris-modal-body {
+    padding: 15px;
+}
+
+.valdris-modal-field {
+    margin-bottom: 12px;
+}
+
+.valdris-modal-field label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    color: #a080c0;
+}
+
+.valdris-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 15px;
+    border-top: 1px solid #4a2c7a;
+}
+
+/* Extension Settings (in extension panel) */
+.valdris-extension-settings {
+    margin-bottom: 10px;
+}
+
+.valdris-ext-setting {
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.valdris-ext-setting label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.valdris-ext-setting select {
+    margin-left: 8px;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 4px;
+    color: var(--SmartThemeBodyColor);
+}

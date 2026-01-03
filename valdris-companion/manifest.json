@@ -1,0 +1,14 @@
+{
+    "display_name": "Valdris Companion",
+    "loading_order": 10,
+    "requires": [],
+    "optional": [],
+    "dependencies": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "Lite",
+    "version": "1.0.0",
+    "homePage": "https://github.com/oshri206/valdris-companion",
+    "auto_update": true,
+    "minimum_client_version": "1.12.0"
+}

@@ -1,0 +1,11 @@
+{
+    "display_name": "Valdris Relationship Web",
+    "loading_order": 14,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "Lite",
+    "version": "1.0.0",
+    "homePage": "https://github.com/oshri206/valdris-relationship-web"
+}

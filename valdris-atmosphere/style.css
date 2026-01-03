@@ -1,0 +1,266 @@
+/* VALDRIS ATMOSPHERE WIDGET STYLES 🌤️ */
+
+#valdris-atmo-toggle {
+    position: fixed;
+    top: calc(50% + 200px);
+    left: 0;
+    transform: translateY(-50%);
+    z-index: 9988;
+    background: linear-gradient(135deg, #1a3050 0%, #2a5080 100%);
+    border: 2px solid #64b5f6;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 10px;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 2px 0 10px rgba(100, 181, 246, 0.4);
+}
+
+#valdris-atmo-toggle:hover {
+    padding-left: 15px;
+    background: linear-gradient(135deg, #2a5080 0%, #3a70a0 100%);
+}
+
+.atmosphere-widget {
+    position: fixed;
+    top: 10px;
+    right: -320px;
+    width: 300px;
+    height: 180px;
+    border-radius: 15px;
+    overflow: hidden;
+    z-index: 9987;
+    transition: right 0.4s ease;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.atmosphere-widget.visible {
+    right: 10px;
+}
+
+/* Sky background */
+.atmo-sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, #2196f3 0%, #64b5f6 50%, #87ceeb 100%);
+    transition: background 1s ease;
+}
+
+/* Stars overlay */
+.atmo-stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+    background-image: 
+        radial-gradient(1px 1px at 20px 30px, white, transparent),
+        radial-gradient(1px 1px at 40px 70px, white, transparent),
+        radial-gradient(1px 1px at 50px 160px, white, transparent),
+        radial-gradient(1px 1px at 90px 40px, white, transparent),
+        radial-gradient(1px 1px at 130px 80px, white, transparent),
+        radial-gradient(1px 1px at 160px 120px, white, transparent),
+        radial-gradient(2px 2px at 70px 100px, white, transparent),
+        radial-gradient(2px 2px at 200px 50px, white, transparent),
+        radial-gradient(1px 1px at 180px 140px, white, transparent),
+        radial-gradient(1px 1px at 240px 90px, white, transparent),
+        radial-gradient(1px 1px at 100px 20px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 260px 130px, rgba(255,255,255,0.8), transparent);
+}
+
+.atmo-stars.visible {
+    opacity: 1;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* Weather overlay */
+.atmo-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transition: background 0.5s ease;
+    pointer-events: none;
+}
+
+/* Particle canvas */
+.atmo-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+/* Info display */
+.atmo-info {
+    position: absolute;
+    bottom: 50px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.atmo-weather, .atmo-time {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    padding: 8px 14px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.weather-icon, .time-icon {
+    font-size: 20px;
+}
+
+.weather-text, .time-text {
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Controls */
+.atmo-controls {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.atmo-select {
+    flex: 1;
+    padding: 6px 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 11px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+}
+
+.atmo-select:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.atmo-select option {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+/* Lightning flash */
+.lightning-flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0);
+    pointer-events: none;
+    transition: background 0.05s ease;
+    z-index: 5;
+}
+
+.lightning-flash.active {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* Sun/Moon decoration */
+.atmo-widget::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff9c4 0%, #ffeb3b 50%, #ff9800 100%);
+    box-shadow: 0 0 30px rgba(255, 235, 59, 0.8), 0 0 60px rgba(255, 152, 0, 0.4);
+    z-index: 2;
+}
+
+/* Rain animation (CSS fallback) */
+@keyframes rain {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100vh);
+    }
+}
+
+/* Snow animation (CSS fallback) */
+@keyframes snow {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+/* Fog animation */
+@keyframes fogMove {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Wind streaks */
+@keyframes windStreak {
+    0% {
+        transform: translateX(-100%) scaleX(0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateX(200%) scaleX(1);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .atmosphere-widget {
+        width: 250px;
+        height: 150px;
+    }
+    
+    .atmo-info {
+        flex-direction: column;
+        gap: 5px;
+        bottom: 45px;
+    }
+    
+    .atmo-weather, .atmo-time {
+        padding: 5px 10px;
+    }
+}

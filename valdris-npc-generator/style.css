@@ -1,0 +1,369 @@
+/* VALDRIS NPC GENERATOR STYLES 🎭 */
+
+#valdris-npc-toggle {
+    position: fixed;
+    top: calc(50% - 150px);
+    left: 0;
+    transform: translateY(-50%);
+    z-index: 9989;
+    background: linear-gradient(135deg, #1a1020 0%, #2a1a3a 100%);
+    border: 2px solid #aa66cc;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 10px;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 2px 0 10px rgba(170, 102, 204, 0.4);
+}
+
+#valdris-npc-toggle:hover {
+    padding-left: 15px;
+    background: linear-gradient(135deg, #2a1a3a 0%, #3a2a4a 100%);
+}
+
+.npc-panel {
+    position: fixed;
+    top: 50%;
+    left: -480px;
+    transform: translateY(-50%);
+    width: 460px;
+    max-height: 90vh;
+    background: linear-gradient(180deg, #100818 0%, #1a1020 50%, #100818 100%);
+    border: 2px solid #aa66cc;
+    border-radius: 12px;
+    z-index: 9990;
+    transition: left 0.3s ease;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #e0d0f0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 40px rgba(170, 102, 204, 0.3);
+}
+
+.npc-panel.visible {
+    left: 60px;
+}
+
+.npc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: linear-gradient(90deg, #5a2a7a 0%, #aa66cc 50%, #5a2a7a 100%);
+    color: #fff;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.npc-close-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.npc-content {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+}
+
+/* Sections */
+.npc-section {
+    background: rgba(30, 20, 40, 0.6);
+    border: 1px solid #4a2a6a;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.npc-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: linear-gradient(90deg, rgba(170, 102, 204, 0.2) 0%, transparent 100%);
+    font-weight: bold;
+    font-size: 13px;
+    color: #aa66cc;
+    border-bottom: 1px solid #4a2a6a;
+}
+
+.saved-count {
+    background: #aa66cc;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+/* Generate Button */
+.generate-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #5a2a7a 0%, #aa66cc 100%);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 12px;
+    width: calc(100% - 24px);
+}
+
+.generate-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(170, 102, 204, 0.5);
+}
+
+.npc-placeholder {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    padding: 30px;
+}
+
+/* NPC Card */
+.npc-card {
+    background: linear-gradient(135deg, rgba(170, 102, 204, 0.1) 0%, rgba(30, 20, 40, 0.9) 100%);
+    border: 2px solid #4a2a6a;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px;
+}
+
+.npc-card-header {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #4a2a6a;
+}
+
+.npc-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.npc-race-gender {
+    font-size: 12px;
+    color: #aa88cc;
+}
+
+.npc-occupation {
+    margin-bottom: 10px;
+}
+
+.occupation-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    background: linear-gradient(135deg, #3a1a5a, #5a2a7a);
+    border-radius: 15px;
+    font-size: 12px;
+    color: #e0d0f0;
+    font-weight: bold;
+}
+
+.npc-personality {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.personality-tag {
+    padding: 3px 10px;
+    background: rgba(170, 102, 204, 0.2);
+    border: 1px solid #6a3a8a;
+    border-radius: 12px;
+    font-size: 11px;
+    color: #c0a0e0;
+}
+
+.npc-appearance {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.appearance-title {
+    font-size: 10px;
+    color: #888;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.appearance-text {
+    font-size: 12px;
+    color: #c0a0c0;
+    line-height: 1.4;
+}
+
+.npc-disposition {
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.disp-label {
+    color: #888;
+}
+
+.disp-value {
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.disp-value.friendly { color: #44ff44; }
+.disp-value.neutral { color: #888888; }
+.disp-value.suspicious { color: #ffaa00; }
+.disp-value.hostile { color: #ff4444; }
+.disp-value.curious { color: #44aaff; }
+.disp-value.fearful { color: #ff8844; }
+.disp-value.attracted { color: #ff69b4; }
+
+.npc-secrets {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.secret-section {
+    margin-bottom: 8px;
+}
+
+.secret-section:last-child {
+    margin-bottom: 0;
+}
+
+.secret-label {
+    font-size: 10px;
+    color: #aa66cc;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.secret-text {
+    font-size: 11px;
+    color: #a090b0;
+    line-height: 1.4;
+}
+
+/* NPC Actions */
+.npc-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.npc-action-btn {
+    padding: 8px 14px;
+    background: rgba(170, 102, 204, 0.2);
+    border: 1px solid #6a3a8a;
+    border-radius: 6px;
+    color: #aa88cc;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.npc-action-btn:hover {
+    background: rgba(170, 102, 204, 0.4);
+    border-color: #aa66cc;
+    color: #fff;
+}
+
+.npc-action-btn.save-npc:hover {
+    background: rgba(68, 170, 68, 0.3);
+    border-color: #44aa44;
+}
+
+.npc-action-btn.delete-npc:hover {
+    background: rgba(170, 68, 68, 0.3);
+    border-color: #aa4444;
+}
+
+/* Saved NPCs */
+.saved-npcs-list {
+    padding: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.no-saved {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    padding: 20px;
+}
+
+.saved-npc-entry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    transition: all 0.2s;
+}
+
+.saved-npc-entry:hover {
+    background: rgba(170, 102, 204, 0.1);
+}
+
+.saved-npc-name {
+    flex: 1;
+    font-weight: bold;
+    font-size: 12px;
+    color: #e0d0f0;
+}
+
+.saved-npc-info {
+    font-size: 10px;
+    color: #888;
+}
+
+.saved-npc-view {
+    padding: 4px 10px;
+    background: rgba(170, 102, 204, 0.3);
+    border: 1px solid #6a3a8a;
+    border-radius: 4px;
+    color: #aa88cc;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.saved-npc-view:hover {
+    background: rgba(170, 102, 204, 0.5);
+    color: #fff;
+}
+
+/* Scrollbar */
+.npc-content::-webkit-scrollbar,
+.saved-npcs-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.npc-content::-webkit-scrollbar-track,
+.saved-npcs-list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+}
+
+.npc-content::-webkit-scrollbar-thumb,
+.saved-npcs-list::-webkit-scrollbar-thumb {
+    background: #4a2a6a;
+    border-radius: 3px;
+}
+
+.npc-content::-webkit-scrollbar-thumb:hover,
+.saved-npcs-list::-webkit-scrollbar-thumb:hover {
+    background: #aa66cc;
+}

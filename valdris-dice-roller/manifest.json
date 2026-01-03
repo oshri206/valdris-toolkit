@@ -1,0 +1,12 @@
+{
+    "display_name": "Valdris Dice Roller",
+    "loading_order": 11,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "Lite",
+    "version": "1.0.0",
+    "homePage": "https://github.com/oshri206/valdris-dice-roller",
+    "auto_update": true
+}
